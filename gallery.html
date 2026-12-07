@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — LEVY Wear</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/gallery.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">LEVY<span>WEAR</span></a>
+    <div class="nav-center">
+      <a href="index.html">Home</a>
+      <a href="collection.html">Collection</a>
+      <a href="about.html">About Us</a>
+      <a href="gallery.html" class="active">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-icons">
+      <button aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+      <button aria-label="Cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+      </button>
+      <div class="nav-toggle" role="button" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-mobile-overlay">
+    <a href="index.html">Home</a>
+    <a href="collection.html">Collection</a>
+    <a href="about.html">About Us</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <main class="page-content">
+
+    <!-- ── GALLERY HEADER ── -->
+    <section class="gal-header">
+      <h1 class="gal-title fade-up">VISUAL DIARY</h1>
+      <p class="gal-sub fade-up delay-1">A curated collection of moments, capturing the essence of the LEVY lifestyle in its purest form.</p>
+
+      <div class="gal-filters fade-up delay-2">
+        <button class="gal-filter active" data-filter="all">ALL</button>
+        <button class="gal-filter" data-filter="studio">STUDIO</button>
+        <button class="gal-filter" data-filter="street">STREET</button>
+        <button class="gal-filter" data-filter="campaign">CAMPAIGN</button>
+      </div>
+    </section>
+
+    <!-- ── GALLERY GRID ── -->
+    <section class="gal-grid-section">
+      <div class="gal-grid" id="galGrid">
+
+        <!-- Row 1: tall left + tall right -->
+        <div class="gal-item tall fade-up delay-1" data-cat="street">
+          <div class="gal-img">
+            <img src="src/pictures/gal1.png" alt="Street Portrait" />
+            <div class="gal-overlay"></div>
+          </div>
+        </div>
+        <div class="gal-item tall fade-up delay-2" data-cat="studio">
+          <div class="gal-img">
+            <img src="src/pictures/gal2.png" alt="Studio Shot" />
+            <div class="gal-overlay"></div>
+          </div>
+        </div>
+
+        <!-- Row 2: wide landscape -->
+        <div class="gal-item tall fade-up delay-1" data-cat="street">
+          <div class="gal-img">
+            <img src="src/pictures/gal3.png" alt="Street Detail" />
+            <div class="gal-overlay"></div>
+          </div>
+        </div>
+        <div class="gal-item tall fade-up delay-2" data-cat="campaign">
+          <div class="gal-img">
+            <img src="src/pictures/gal4.png" alt="Campaign Jacket" />
+            <div class="gal-overlay"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+    <!-- BRAND STRIP -->
+  <section class="brand-strip">
+    <div class="strip-inner">
+      <span>WEAR YOUR STYLE</span>
+      <span class="dot">·</span>
+      <span>LEVY WEAR</span>
+      <span class="dot">·</span>
+      <span>2026 COLLECTION</span>
+      <span class="dot">·</span>
+      <span>URBAN ESSENTIALS</span>
+      <span class="dot">·</span>
+      <span>WEAR YOUR STYLE</span>
+      <span class="dot">·</span>
+      <span>LEVY WEAR</span>
+      <span class="dot">·</span>
+      <span>2026 COLLECTION</span>
+      <span class="dot">·</span>
+      <span>URBAN ESSENTIALS</span>
+      <span class="dot">·</span>
+      <span>WEAR YOUR STYLE</span>
+      <span class="dot">·</span>
+      <span>LEVY WEAR</span>
+      <span class="dot">·</span>
+      <span>2026 COLLECTION</span>
+      <span class="dot">·</span>
+      <span>URBAN ESSENTIALS</span>
+      <span class="dot">·</span>
+      <span>WEAR YOUR STYLE</span>
+      <span class="dot">·</span>
+      <span>LEVY WEAR</span>
+      <span class="dot">·</span>
+      <span>2026 COLLECTION</span>
+      <span class="dot">·</span>
+      <span>URBAN ESSENTIALS</span>
+      <span class="dot">·</span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">LEVY<span>WEAR</span></div>
+        <p>Redefining urban minimalism. We create premium streetwear that speaks volumes through silence. Wear Your Style.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="TikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Twitter / X">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 4l16 16M4 20L20 4"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="collection.html">Collection</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-list">
+        <h4>Join the List</h4>
+        <p style="font-size:0.78rem;color:var(--gray-400);margin-bottom:1rem;">Exclusive drops and early access.</p>
+        <form class="subscribe-form">
+          <input type="email" placeholder="Email Address" required />
+          <button type="submit" class="subscribe-btn">SUBSCRIBE &nbsp;→</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 LEVY Wear. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

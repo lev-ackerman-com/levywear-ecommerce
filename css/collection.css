@@ -1,0 +1,194 @@
+/* =============================================
+   LEVY WEAR — collection.css
+   ============================================= */
+
+/* ── HEADER ── */
+.col-header {
+  padding: 5rem 5% 3rem;
+  text-align: center;
+  border-bottom: 1px solid var(--gray-100);
+}
+.col-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.col-sub {
+  font-size: 0.90rem;
+  color: var(--gray-600);
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+}
+
+/* ── FILTER TABS ── */
+.col-filters {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.55rem 1.4rem;
+  border: 1.5px solid var(--gray-200);
+  background: transparent;
+  color: var(--gray-600);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.filter-btn:hover {
+  border-color: var(--black);
+  color: var(--black);
+}
+.filter-btn.active {
+  background: var(--black);
+  border-color: var(--black);
+  color: var(--white);
+}
+
+
+/* ── PRODUCTS GRID ── */
+.col-grid-section {
+  padding: 0.40rem 10%;
+}
+.col-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem 1.5rem;
+  margin-bottom: 4.5rem;
+}
+
+.product-card {
+  cursor: pointer;
+}
+.product-card[data-hidden="true"] {
+  display: none;
+}
+.product-img {
+  position: relative;
+  border-radius: 10%;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--gray-100);
+  margin-bottom: 1rem;
+}
+.product-img img {
+  transition: transform 0.6s var(--ease);
+}
+.product-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.product-overlay span {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  border-bottom: 1px solid var(--white);
+  padding-bottom: 2px;
+}
+.product-card:hover .product-img img  { transform: scale(1.06); }
+.product-card:hover .product-overlay  { opacity: 1; }
+
+.product-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+}
+.product-info span {
+  font-size: 1rem;
+  color: var(--gray-400);
+}
+
+.load-more-wrap {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+
+/* ── EDITORIAL ── */
+.editorial {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 520px;
+  background: #1c2333;
+}
+.editorial-img {
+  overflow: hidden;
+  border-radius: 30%;
+  
+}
+.editorial-img img {
+  filter: grayscale(30%);
+  border-radius: 30%;
+  transition: transform 0.8s var(--ease);
+  padding: 5rem 20%;
+}
+.editorial:hover .editorial-img img { transform: scale(1.04); }
+
+.editorial-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 6% 5rem 7%;
+  color: var(--white);
+}
+.editorial-eyebrow {
+  font-size: 1rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 1rem;
+}
+.editorial-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  margin-bottom: 1.5rem;
+}
+.editorial-body {
+  font-size: 0.90rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.7);
+  max-width: 380px;
+  margin-bottom: 2rem;
+}
+.editorial-link {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+  border-bottom: 1.5px solid var(--white);
+  padding-bottom: 3px;
+  width: fit-content;
+  transition: opacity var(--transition);
+}
+.editorial-link:hover { opacity: 0.55; }
+
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .col-grid { grid-template-columns: repeat(2, 1fr); }
+  .editorial { grid-template-columns: 1fr; }
+  .editorial-img { height: 380px; }
+}
+@media (max-width: 500px) {
+  .col-grid { grid-template-columns: 1fr; }
+}

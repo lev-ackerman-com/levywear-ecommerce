@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEVYWEAR – Website Prototype Documentation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap');
+
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --off-white: #f5f4f0;
+    --gray-light: #e8e7e3;
+    --gray-mid: #999;
+    --gray-dark: #444;
+    --accent: #1a1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--off-white);
+    color: var(--black);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--black);
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px;
+  }
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .cover-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 700; letter-spacing: 0.08em; }
+  .cover-logo span { color: var(--gray-mid); font-weight: 400; }
+  .cover-tag { font-size: 12px; letter-spacing: 0.15em; color: var(--gray-mid); text-transform: uppercase; border: 1px solid #333; padding: 6px 14px; }
+  .cover-main { padding: 60px 0 40px; }
+  .cover-eyebrow { font-size: 12px; letter-spacing: 0.2em; color: var(--gray-mid); text-transform: uppercase; margin-bottom: 20px; }
+  .cover-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(60px, 10vw, 110px); font-weight: 700; line-height: 0.9; letter-spacing: -0.01em; text-transform: uppercase; margin-bottom: 32px; }
+  .cover-title span { color: var(--gray-mid); }
+  .cover-desc { font-size: 15px; color: #aaa; max-width: 480px; line-height: 1.8; }
+  .cover-bottom { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #222; padding-top: 28px; }
+  .cover-meta p { font-size: 12px; color: #666; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .cover-meta p strong { color: #aaa; }
+  .cover-pages { display: flex; gap: 24px; }
+  .cover-pages span { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #555; }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 40px; }
+
+  /* SECTION DIVIDER */
+  .section-divider {
+    background: var(--black);
+    color: var(--white);
+    padding: 24px 60px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .section-divider .num { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; color: #555; letter-spacing: 0.1em; }
+  .section-divider .label { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .section-divider .line { flex: 1; height: 1px; background: #222; }
+
+  /* OVERVIEW SECTION */
+  .overview { padding: 70px 60px; background: var(--white); }
+  .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 48px; }
+  .ov-block h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-mid); margin-bottom: 10px; }
+  .ov-block p { font-size: 14px; color: var(--gray-dark); line-height: 1.8; }
+  .section-heading { font-family: 'Barlow Condensed', sans-serif; font-size: 42px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1; }
+  .section-heading span { color: var(--gray-mid); }
+  .criteria-table { width: 100%; border-collapse: collapse; margin-top: 48px; }
+  .criteria-table th { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-mid); text-align: left; padding: 10px 0; border-bottom: 1px solid var(--gray-light); }
+  .criteria-table td { padding: 14px 0; border-bottom: 1px solid var(--gray-light); font-size: 14px; vertical-align: top; }
+  .criteria-table td:first-child { font-weight: 500; width: 45%; }
+  .criteria-table td:last-child { color: var(--gray-dark); }
+  .pts { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; color: var(--black); }
+  .total-row td { font-weight: 600; border-top: 2px solid var(--black); border-bottom: none; padding-top: 18px; }
+
+  /* TECH PILLS */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pill { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 14px; border: 1px solid var(--gray-light); color: var(--gray-dark); background: var(--off-white); }
+
+  /* PAGE DOCS */
+  .page-doc { padding: 70px 60px; }
+  .page-doc:nth-child(odd) { background: var(--white); }
+  .page-doc:nth-child(even) { background: var(--off-white); }
+
+  .page-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 40px; }
+  .page-num { font-family: 'Barlow Condensed', sans-serif; font-size: 80px; font-weight: 700; color: var(--gray-light); line-height: 1; margin-right: 24px; flex-shrink: 0; }
+  .page-title-block { flex: 1; }
+  .page-badge { display: inline-block; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; background: var(--black); color: var(--white); padding: 4px 12px; margin-bottom: 10px; }
+  .page-name { font-family: 'Barlow Condensed', sans-serif; font-size: 38px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1; }
+  .page-slug { font-size: 12px; color: var(--gray-mid); letter-spacing: 0.08em; margin-top: 6px; }
+
+  .page-body { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .page-body.single { grid-template-columns: 1fr; }
+
+  .doc-block { margin-bottom: 28px; }
+  .doc-block h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-mid); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--gray-light); }
+  .doc-block p { font-size: 14px; color: var(--gray-dark); line-height: 1.8; }
+
+  .feature-list { list-style: none; }
+  .feature-list li { font-size: 14px; color: var(--gray-dark); padding: 7px 0; border-bottom: 1px solid var(--gray-light); display: flex; align-items: flex-start; gap: 10px; }
+  .feature-list li:last-child { border-bottom: none; }
+  .feature-list li::before { content: '—'; color: var(--gray-mid); flex-shrink: 0; font-size: 12px; margin-top: 3px; }
+
+  .highlight-strip {
+    background: var(--black);
+    color: var(--white);
+    padding: 20px 24px;
+    margin-top: 16px;
+  }
+  .highlight-strip p { font-size: 13px; color: #aaa; line-height: 1.8; }
+  .highlight-strip strong { color: var(--white); }
+
+  /* GLOBAL FEATURES */
+  .global-section { padding: 70px 60px; background: var(--black); color: var(--white); }
+  .global-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+  .global-card { border-top: 1px solid #333; padding-top: 20px; }
+  .global-card h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+  .global-card p { font-size: 13px; color: #888; line-height: 1.8; }
+
+  /* BACK COVER */
+  .back-cover { background: var(--black); color: var(--white); padding: 70px 60px; }
+  .back-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; margin-top: 48px; border-top: 1px solid #222; padding-top: 40px; }
+  .back-block h4 { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #555; margin-bottom: 12px; }
+  .back-block p { font-size: 13px; color: #888; line-height: 1.8; }
+  .back-block p strong { color: #ccc; }
+  .back-footer { margin-top: 60px; padding-top: 24px; border-top: 1px solid #1a1a1a; display: flex; justify-content: space-between; align-items: center; }
+  .back-footer p { font-size: 11px; color: #444; letter-spacing: 0.08em; }
+
+  @media print {
+    .cover { min-height: 100vh; page-break-after: always; }
+    .page-doc, .global-section, .overview, .back-cover { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-logo">LEVY<span>WEAR</span></div>
+    <div class="cover-tag">Website Prototype Documentation</div>
+  </div>
+  <div class="cover-main">
+    <p class="cover-eyebrow">Project Documentation · 2026</p>
+    <h1 class="cover-title">LEVY<br><span>WEAR</span></h1>
+    <p class="cover-desc">A fully coded website prototype for a premium streetwear brand built using HTML, CSS, and JavaScript — developed in Visual Studio Code. Five functional pages with consistent monochromatic design, responsive layout, and interactive navigation.</p>
+  </div>
+  <div class="cover-bottom">
+    <div class="cover-meta">
+      <p><strong>Project Title:</strong> LEVYWEAR – Streetwear Brand Website Prototype</p>
+      <p><strong>Software Used:</strong> Visual Studio Code · HTML5 · CSS3 · JavaScript</p>
+      <p><strong>Total Pages:</strong> 5 Pages</p>
+    </div>
+    <div class="cover-pages">
+      <span>Home</span>
+      <span>Collection</span>
+      <span>About Us</span>
+      <span>Gallery</span>
+      <span>Contact</span>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: PROJECT OVERVIEW -->
+<div class="section-divider">
+  <span class="num">01</span>
+  <span class="label">Project Overview</span>
+  <div class="line"></div>
+</div>
+
+<div class="overview">
+  <h2 class="section-heading">About the<br><span>Project</span></h2>
+  <div class="overview-grid">
+    <div class="ov-block">
+      <h3>Purpose of the Website</h3>
+      <p>LEVYWEAR is a prototype for a premium urban streetwear brand website. The site is designed to showcase clothing collections, communicate brand identity, display editorial photography, and provide a channel for customer inquiries. It simulates a real-world e-commerce brand presence — from product browsing to brand storytelling and customer contact.</p>
+    </div>
+    <div class="ov-block">
+      <h3>Target Users</h3>
+      <p>The primary audience consists of young urban adults aged 18–35 who are interested in minimalist fashion, streetwear culture, and premium clothing. Secondary users include potential collaborators, press, and buyers who want to learn more about the brand's aesthetic philosophy and product line.</p>
+    </div>
+    <div class="ov-block">
+      <h3>Software Used</h3>
+      <div class="pill-row">
+        <span class="pill">Visual Studio Code</span>
+        <span class="pill">HTML5</span>
+        <span class="pill">CSS3</span>
+        <span class="pill">JavaScript</span>
+      </div>
+      <p style="margin-top:14px;">The entire prototype was coded from scratch using Visual Studio Code as the primary development environment. No frameworks or libraries were used — pure HTML, CSS, and vanilla JavaScript.</p>
+    </div>
+    <div class="ov-block">
+      <h3>Design Direction</h3>
+      <p>The site follows a strict monochromatic black-and-white aesthetic inspired by high-fashion editorial design. Heavy condensed typography, full-bleed imagery, generous white space, and minimal UI elements work together to convey a luxury streetwear identity. Every design decision reinforces the brand's core message: <em>urban minimalism.</em></p>
+    </div>
+  </div>
+
+  <table class="criteria-table" style="margin-top: 60px;">
+    <thead>
+      <tr>
+        <th>Criteria</th>
+        <th>Description</th>
+        <th style="text-align:right;">Points</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Design &amp; Layout</td><td>Visual appeal, proper alignment, consistency</td><td style="text-align:right;"><span class="pts">20</span></td></tr>
+      <tr><td>User Interface (UI)</td><td>Ease of use and organization</td><td style="text-align:right;"><span class="pts">15</span></td></tr>
+      <tr><td>Navigation</td><td>Working links/buttons and easy navigation</td><td style="text-align:right;"><span class="pts">15</span></td></tr>
+      <tr><td>Content Quality</td><td>Relevant and organized content</td><td style="text-align:right;"><span class="pts">15</span></td></tr>
+      <tr><td>Creativity &amp; Originality</td><td>Unique and innovative design</td><td style="text-align:right;"><span class="pts">10</span></td></tr>
+      <tr><td>Functionality</td><td>Interactive elements work properly</td><td style="text-align:right;"><span class="pts">15</span></td></tr>
+      <tr><td>Use of Free Software</td><td>Proper use of approved free software</td><td style="text-align:right;"><span class="pts">5</span></td></tr>
+      <tr><td>Documentation &amp; Presentation</td><td>Complete explanation and organization</td><td style="text-align:right;"><span class="pts">5</span></td></tr>
+      <tr class="total-row"><td colspan="2">Total</td><td style="text-align:right;"><span class="pts">100</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION: PAGE DOCUMENTATION -->
+<div class="section-divider">
+  <span class="num">02</span>
+  <span class="label">Page Documentation</span>
+  <div class="line"></div>
+</div>
+
+<!-- PAGE 1: HOME -->
+<div class="page-doc">
+  <div class="page-header">
+    <div class="page-num">01</div>
+    <div class="page-title-block">
+      <span class="page-badge">Page 1 of 5</span>
+      <div class="page-name">Homepage</div>
+      <div class="page-slug">index.html · Active Nav: HOME</div>
+    </div>
+  </div>
+  <div class="page-body">
+    <div>
+      <div class="doc-block">
+        <h4>Page Description</h4>
+        <p>The homepage is the primary landing page of the LEVYWEAR website. It immediately communicates the brand's identity through a full-viewport hero section featuring a dark, cinematic street photography background, a bold typographic headline ("Wear Your Style."), a supporting tagline, and a prominent call-to-action button. Scrolling down reveals a "New Arrivals" product preview section and the site footer.</p>
+      </div>
+      <div class="doc-block">
+        <h4>Purpose</h4>
+        <p>To create a strong first impression, establish brand identity, and direct users either toward the product collection or deeper into the site through the navigation menu.</p>
+      </div>
+    </div>
+    <div>
+      <div class="doc-block">
+        <h4>Key Elements</h4>
+        <ul class="feature-list">
+          <li>Fixed top navigation bar with logo, page links, and icon buttons</li>
+          <li>Full-screen hero banner with background image and overlay</li>
+          <li>Bold headline — "WEAR YOUR STYLE." — with subtitle text</li>
+          <li>"Explore Collection" CTA button linking to the Collection page</li>
+          <li>"New Arrivals" product grid with 3 featured items and "View All →" link</li>
+          <li>Animated ticker/marquee bar with brand keywords</li>
+          <li>Consistent footer with logo, navigation, social links, and email subscribe form</li>
+        </ul>
+      </div>
+      <div class="highlight-strip">
+        <p><strong>Design Note:</strong> The hero section uses a dark overlay on a black-and-white street photo to achieve a cinematic mood. The "2026 Core Collection" label is set in small-caps lettertracking to contrast the heavy display type below it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2: COLLECTION -->
+<div class="page-doc">
+  <div class="page-header">
+    <div class="page-num">02</div>
+    <div class="page-title-block">
+      <span class="page-badge">Page 2 of 5</span>
+      <div class="page-name">Collection</div>
+      <div class="page-slug">collection.html · Active Nav: COLLECTION</div>
+    </div>
+  </div>
+  <div class="page-body">
+    <div>
+      <div class="doc-block">
+        <h4>Page Description</h4>
+        <p>The Collection page displays the full product catalog of LEVYWEAR. It opens with a large page title and subtitle, followed by a category filter system and a responsive product grid. Toward the bottom, an editorial feature section highlights the outerwear line. This is the main e-commerce browsing page of the prototype.</p>
+      </div>
+      <div class="doc-block">
+        <h4>Purpose</h4>
+        <p>To allow users to browse all available clothing items, filter by category, and discover featured editorial content that encourages purchase intent.</p>
+      </div>
+    </div>
+    <div>
+      <div class="doc-block">
+        <h4>Key Elements</h4>
+        <ul class="feature-list">
+          <li>Page title "THE COLLECTION" with descriptive subtitle</li>
+          <li>Category filter buttons: All, Shirts, Hoodies, Outerwear, Accessories</li>
+          <li>Responsive 3-column product grid with product images, names, and colorway labels</li>
+          <li>Products shown: Oversized Tee, Zip Hoodie, Windbreaker, Cargo Pants, Logo Cap, Knit Sweater</li>
+          <li>"Load More" button at the bottom of the product grid</li>
+          <li>Editorial feature block: "Layered Perfection" with outerwear image and "Shop Outerwear →" CTA</li>
+          <li>Animated ticker bar and consistent footer</li>
+        </ul>
+      </div>
+      <div class="highlight-strip">
+        <p><strong>Design Note:</strong> Filter buttons use a pill shape with a filled black style for the active state. Product cards have rounded corners and a soft gray background to give them a studio-shot feel, consistent with the brand's clean aesthetic.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3: ABOUT US -->
+<div class="page-doc">
+  <div class="page-header">
+    <div class="page-num">03</div>
+    <div class="page-title-block">
+      <span class="page-badge">Page 3 of 5</span>
+      <div class="page-name">About Us</div>
+      <div class="page-slug">about.html · Active Nav: ABOUT US</div>
+    </div>
+  </div>
+  <div class="page-body">
+    <div>
+      <div class="doc-block">
+        <h4>Page Description</h4>
+        <p>The About Us page tells the brand story of LEVYWEAR through a series of visually rich sections. It combines large editorial typography, full-bleed photography, and structured text blocks to communicate the brand's origin, craft philosophy, and core values. The page is divided into three main chapters: The Origin, The Craft, and The Levy Ethos.</p>
+      </div>
+      <div class="doc-block">
+        <h4>Purpose</h4>
+        <p>To build brand trust and emotional connection with the user by communicating LEVYWEAR's founding story, production values, and design philosophy in a compelling editorial format.</p>
+      </div>
+    </div>
+    <div>
+      <div class="doc-block">
+        <h4>Key Elements</h4>
+        <ul class="feature-list">
+          <li>Hero headline "WEAR YOUR STYLE." with brand mission paragraph</li>
+          <li>Full-width editorial image with overlay text: "Engineered for the City"</li>
+          <li>Section 01 — The Origin: "From Concrete to Canvas" with brand founding story</li>
+          <li>Section 02 — The Craft: "Obsessive Details" with craft/production description and sewing image</li>
+          <li>Section 03 — The Levy Ethos: Three brand pillars — Minimalism, Utility, Longevity</li>
+          <li>Call-to-action section: "Explore the Collection" with "View All Pieces" button</li>
+          <li>Animated ticker bar and consistent footer</li>
+        </ul>
+      </div>
+      <div class="highlight-strip">
+        <p><strong>Design Note:</strong> The Ethos section uses a full black background with white condensed type to create a strong visual break. The three pillars (Minimalism, Utility, Longevity) are laid out in a three-column grid to emphasize equal weight and clarity.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4: GALLERY -->
+<div class="page-doc">
+  <div class="page-header">
+    <div class="page-num">04</div>
+    <div class="page-title-block">
+      <span class="page-badge">Page 4 of 5</span>
+      <div class="page-name">Gallery</div>
+      <div class="page-slug">gallery.html · Active Nav: GALLERY</div>
+    </div>
+  </div>
+  <div class="page-body">
+    <div>
+      <div class="doc-block">
+        <h4>Page Description</h4>
+        <p>The Gallery page, titled "Visual Diary," presents a curated collection of editorial and lifestyle photography that captures the LEVYWEAR brand identity. Images are organized into filterable categories and displayed in a masonry-style two-column layout. Photos range from full-body model shots to close-up garment detail photography.</p>
+      </div>
+      <div class="doc-block">
+        <h4>Purpose</h4>
+        <p>To strengthen brand identity through visual storytelling, showcasing the lifestyle and aesthetic of LEVYWEAR beyond just the products — giving users an immersive visual experience of the brand world.</p>
+      </div>
+    </div>
+    <div>
+      <div class="doc-block">
+        <h4>Key Elements</h4>
+        <ul class="feature-list">
+          <li>Page title "VISUAL DIARY" with brand description subtitle</li>
+          <li>Category filter tabs: All, Studio, Street, Campaign</li>
+          <li>Masonry-style two-column photo grid with rounded-corner image cards</li>
+          <li>Mix of portrait and landscape-oriented photos for visual rhythm</li>
+          <li>Images include model portraits, street style shots, and garment detail close-ups</li>
+          <li>Animated ticker bar and consistent footer</li>
+        </ul>
+      </div>
+      <div class="highlight-strip">
+        <p><strong>Design Note:</strong> All gallery images are in black and white, reinforcing the brand's monochromatic palette. The two-column masonry layout creates a natural editorial flow — alternating between wide and tall images keeps the visual hierarchy dynamic and engaging.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5: CONTACT -->
+<div class="page-doc">
+  <div class="page-header">
+    <div class="page-num">05</div>
+    <div class="page-title-block">
+      <span class="page-badge">Page 5 of 5</span>
+      <div class="page-name">Contact</div>
+      <div class="page-slug">contact.html · Active Nav: CONTACT</div>
+    </div>
+  </div>
+  <div class="page-body">
+    <div>
+      <div class="doc-block">
+        <h4>Page Description</h4>
+        <p>The Contact page provides users with multiple ways to reach the LEVYWEAR team. It features a clean contact form on the left side and a contact information panel on the right. Below the form is a "Join the List" newsletter signup section. The layout is minimal and functional, matching the overall brand aesthetic.</p>
+      </div>
+      <div class="doc-block">
+        <h4>Purpose</h4>
+        <p>To give users a direct channel for inquiries, orders, and collaborations, while also providing business contact details and social media links. The newsletter section supports ongoing audience engagement.</p>
+      </div>
+    </div>
+    <div>
+      <div class="doc-block">
+        <h4>Key Elements</h4>
+        <ul class="feature-list">
+          <li>Page title "GET IN TOUCH" with brief welcome message</li>
+          <li>Contact form with fields: Full Name, Email Address, Subject, and Message</li>
+          <li>"Send Message" submit button</li>
+          <li>Headquarters section: Soldier Hills 4, City of Bacoor</li>
+          <li>Direct Contact: email, phone number, and operating hours (Mon–Fri, 9am–6pm PHT)</li>
+          <li>Follow Us section with links to Instagram, TikTok, X (Twitter), and YouTube</li>
+          <li>"Join the List" newsletter signup with email input and subscribe button</li>
+          <li>Animated ticker bar and consistent footer</li>
+        </ul>
+      </div>
+      <div class="highlight-strip">
+        <p><strong>Design Note:</strong> The contact form uses minimalist underline-style input fields instead of bordered boxes, keeping the design light and clean. The right-side panel uses bold condensed headings (Headquarters, Direct Contact, Follow Us) to organize information clearly without heavy visual elements.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: GLOBAL FEATURES -->
+<div class="section-divider">
+  <span class="num">03</span>
+  <span class="label">Global Features &amp; Design System</span>
+  <div class="line"></div>
+</div>
+
+<div class="global-section">
+  <h2 style="font-family:'Barlow Condensed',sans-serif; font-size:42px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">Features Present<br><span style="color:#555;">Across All Pages</span></h2>
+  <div class="global-grid">
+    <div class="global-card">
+      <h4>Smart Navigation Bar</h4>
+      <p>The top navigation bar is present on all pages. It hides automatically when the user scrolls down and reappears when the user scrolls back up — a behavior implemented in JavaScript. The active page link is underlined to indicate the current location. The search and cart icons in the navigation are design elements and do not have backend functionality in this prototype.</p>
+    </div>
+    <div class="global-card">
+      <h4>Animated Ticker Bar</h4>
+      <p>A horizontally scrolling marquee strip appears above the footer on every page. It continuously loops brand keywords such as "LEVY WEAR," "2026 COLLECTION," "URBAN ESSENTIALS," and "WEAR YOUR STYLE" — reinforcing brand messaging and adding kinetic energy to the layout.</p>
+    </div>
+    <div class="global-card">
+      <h4>Consistent Footer</h4>
+      <p>Every page shares the same three-column footer on a black background: the LEVYWEAR logo with brand tagline and social icons on the left, a full navigation link list in the center, and an email newsletter subscription form on the right. This ensures users can always navigate or subscribe from any page.</p>
+    </div>
+    <div class="global-card">
+      <h4>Color Scheme</h4>
+      <p>The entire website uses a strict monochromatic palette — black (#0a0a0a), white (#ffffff), and mid-gray tones. All photography is in black and white. This consistent color system reflects the brand's "urban minimalism" identity and creates a cohesive, high-fashion visual language throughout.</p>
+    </div>
+    <div class="global-card">
+      <h4>Typography</h4>
+      <p>Two typeface styles are used throughout: a bold condensed display font for all headlines and section titles, and a clean sans-serif for body text and UI labels. Letter-spacing and capitalization are used intentionally — headers in all-caps with wide tracking, body text in standard case with comfortable line height.</p>
+    </div>
+    <div class="global-card">
+      <h4>Category Filter System</h4>
+      <p>Both the Collection page and the Gallery page include an interactive category filter system. Users can click filter buttons (e.g., Shirts, Hoodies, All / Studio, Street, Campaign) to sort displayed items by category. The active filter state is visually indicated with a filled black button style.</p>
+    </div>
+  </div>
+</div>
+
+<!-- BACK COVER -->
+<div class="back-cover">
+  <h2 style="font-family:'Barlow Condensed',sans-serif; font-size:42px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">Summary &amp;<br><span style="color:#555;">Closing Notes</span></h2>
+  <div class="back-grid">
+    <div class="back-block">
+      <h4>Project Title</h4>
+      <p><strong>LEVYWEAR – Website Prototype</strong><br>A premium urban streetwear brand website prototype demonstrating structure, design, navigation, and interactivity.</p>
+    </div>
+    <div class="back-block">
+      <h4>Software Used</h4>
+      <p><strong>Visual Studio Code</strong> — code editor<br><strong>HTML5</strong> — page structure<br><strong>CSS3</strong> — styling &amp; layout<br><strong>JavaScript</strong> — interactive behavior</p>
+    </div>
+    <div class="back-block">
+      <h4>Pages Completed</h4>
+      <p><strong>5 pages:</strong> Home, Collection, About Us, Gallery, Contact. All pages are linked and functional with working navigation and interactive elements.</p>
+    </div>
+    <div class="back-block">
+      <h4>Target Users</h4>
+      <p>Young urban adults aged 18–35 interested in minimalist fashion and streetwear culture. Also serves press, buyers, and collaborators discovering the brand.</p>
+    </div>
+    <div class="back-block">
+      <h4>Key Features</h4>
+      <p>Scroll-hide navigation, category filters, animated marquee ticker, editorial storytelling layout, contact form, newsletter signup, and responsive design.</p>
+    </div>
+    <div class="back-block">
+      <h4>Design Highlights</h4>
+      <p>Strict monochromatic palette, condensed display typography, full-bleed imagery, editorial page structure, and a consistent visual identity across all five pages.</p>
+    </div>
+  </div>
+  <div class="back-footer">
+    <p>LEVYWEAR Website Prototype Documentation · 2026</p>
+    <p>Developed using Visual Studio Code · HTML · CSS · JavaScript</p>
+  </div>
+</div>
+
+</body>
+</html>

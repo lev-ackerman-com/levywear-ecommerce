@@ -1,0 +1,206 @@
+/* =============================================
+   LEVY WEAR — contact.css
+   ============================================= */
+
+/* ── CONTACT SECTION ── */
+.contact-section {
+  padding: 5rem 5% 5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.contact-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.contact-sub {
+  font-size: 0.90rem;
+  color: var(--gray-600);
+  line-height: 1.75;
+}
+
+/* ── BODY LAYOUT ── */
+.contact-body {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+/* ── FORM ── */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.form-field label {
+  font-size: 0.90rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gray-600);
+}
+.form-field input,
+.form-field textarea {
+  background: none;
+  border: none;
+  border-bottom: 1.5px solid var(--gray-200);
+  padding: 0.65rem 0;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 300;
+  color: var(--black);
+  outline: none;
+  resize: none;
+  transition: border-color var(--transition);
+}
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--gray-400);
+}
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--black);
+}
+
+.contact-submit {
+  width: fit-content;
+  margin-top: 0.5rem;
+}
+
+.form-success {
+  display: none;
+  font-size: 0.78rem;
+  color: var(--gray-600);
+  letter-spacing: 0.05em;
+}
+.form-success.show { display: block; }
+
+
+/* ── INFO BLOCKS ── */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-top: 0.5rem;
+}
+.info-block h3 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.18em;
+  margin-bottom: 0.75rem;
+  color: var(--black);
+}
+.info-block p {
+  font-size: 0.90rem;
+  color: var(--gray-600);
+  line-height: 1.85;
+}
+.info-block a {
+  color: var(--gray-600);
+  transition: color var(--transition);
+}
+.info-block a:hover { color: var(--black); }
+.info-note {
+  font-size: 0.75rem;
+  color: var(--gray-400);
+}
+
+/* ── SOCIAL GRID ── */
+.social-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray-600);
+  transition: color var(--transition);
+}
+.social-link:hover { color: var(--black); }
+
+
+/* ── JOIN THE LIST ── */
+.join-list {
+  background: var(--off-white);
+  border-top: 1px solid var(--gray-100);
+  border-bottom: 1px solid var(--gray-100);
+  padding: 5rem 5%;
+  text-align: center;
+}
+.join-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.75rem;
+}
+.join-sub {
+  font-size: 0.90rem;
+  color: var(--gray-600);
+  margin-bottom: 2rem;
+}
+.join-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  border-bottom: 1.5px solid var(--black);
+}
+.join-form input {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 0.7rem 0;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  color: var(--black);
+  outline: none;
+}
+.join-form input::placeholder { color: var(--gray-400); }
+.join-form .subscribe-btn {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--black);
+  padding: 0.5rem 0;
+  white-space: nowrap;
+  transition: opacity var(--transition);
+}
+.join-form .subscribe-btn:hover { opacity: 0.45; }
+
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .contact-body {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .form-row { grid-template-columns: 1fr; }
+  .social-grid { grid-template-columns: 1fr; }
+}
